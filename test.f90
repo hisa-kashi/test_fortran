@@ -6,6 +6,7 @@ program test
     i = 10
     i = 100
 	i = 1000
+	i = 10000
 
     write(*, *) "Value of i: ", i
 
