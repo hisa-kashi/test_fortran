@@ -5,6 +5,7 @@ program test
 
     i = 10
     i = 100
+	i = 1000
 
     write(*, *) "Value of i: ", i
 
