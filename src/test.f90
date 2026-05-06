@@ -3,12 +3,11 @@ program test
     integer :: i, j
     real :: a(3, 3)
 
-    i = 10
-    i = 100
-	i = 1000
-	i = 10000
-
-    write(*, *) "Value of i: ", i
+	i = 5
+	
+	call sub_a(i, j)
+	
+    write(*, *) "Value of i: ", j
 
 end program test
 

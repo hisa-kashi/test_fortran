@@ -1,18 +1,44 @@
 {
-    // See https://go.microsoft.com/fwlink/?LinkId=733558
-    // for the documentation about the tasks.json format
-    "version": "2.0.0",
-    "tasks": [
-        {
-            "label": "build fortran",
-            "type": "shell",
-            "command": "gfortran",
-            "args": [
-                "-g",
-                "${fileBasename}",
-                "-o",
-                "${fileBasenameNoExtension}"
-            ]
-        }
-    ]
+	// See https://go.microsoft.com/fwlink/?LinkId=733558
+	// for the documentation about the tasks.json format
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "configure fortran",
+			"type": "shell",
+			"command": "cmake",
+			"args": [
+				"-S",
+				"${workspaceFolder}",
+				"-B",
+				"${workspaceFolder}/build",
+				"-G",
+				"MinGW Makefiles",
+				"-DCMAKE_Fortran_COMPILER=gfortran",
+				"-DCMAKE_MAKE_PROGRAM=C:/Scripts/mingw64/bin/mingw32-make.exe"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			}
+		},
+		{
+			"label": "build fortran",
+			"type": "shell",
+			"command": "cmake",
+			"args": [
+				"--build",
+				"${workspaceFolder}/build",
+				"--target",
+				"app"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"dependsOn": [
+				"configure fortran"
+			],
+			"dependsOrder": "sequence",
+			"group": "build"
+		}
+	]
 }

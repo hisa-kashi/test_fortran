@@ -1,0 +1,3 @@
+D:/WORK/PCSetting/fortran/build/CMakeFiles/app.dir
+D:/WORK/PCSetting/fortran/build/CMakeFiles/edit_cache.dir
+D:/WORK/PCSetting/fortran/build/CMakeFiles/rebuild_cache.dir
